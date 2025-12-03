@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Lista de Aprendices{% endblock %}
+
+{% block content %}
+<div class="container" style="padding-top: 20px;">
+    <h2>📋 Lista de Aprendices</h2>
+    <ul>
+        {% for aprendiz in aprendices %}
+        <li>{{ aprendiz.nombre }} ({{ aprendiz.documento }}) - {{ aprendiz.programa }}</li>
+        {% empty %}
+        <li>No hay aprendices registrados.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'dashboard' %}">Volver al Dashboard</a></p>
+</div>
+{% endblock %}

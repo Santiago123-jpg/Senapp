@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA APP - {% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h1 class="logo">SENA APP</h1>
+            <nav class="top-nav">
+                <a href="{% url 'dashboard' %}">Inicio</a>
+                <a href="/admin/">Panel Admin</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2025 SENA APP - Sistema de Gestión de Aprendices</p>
+    </footer>
+</body>
+</html>
